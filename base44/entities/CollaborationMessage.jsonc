@@ -1,0 +1,82 @@
+{
+  "name": "CollaborationMessage",
+  "type": "object",
+  "properties": {
+    "student_email": {
+      "type": "string",
+      "description": "Email h\u1ecdc sinh"
+    },
+    "sender_email": {
+      "type": "string",
+      "description": "Email ng\u01b0\u1eddi g\u1eedi"
+    },
+    "sender_role": {
+      "type": "string",
+      "enum": [
+        "parent",
+        "teacher",
+        "counselor"
+      ],
+      "description": "Vai tr\u00f2 ng\u01b0\u1eddi g\u1eedi"
+    },
+    "sender_name": {
+      "type": "string",
+      "description": "T\u00ean ng\u01b0\u1eddi g\u1eedi"
+    },
+    "message": {
+      "type": "string",
+      "description": "N\u1ed9i dung tin nh\u1eafn"
+    },
+    "is_read": {
+      "type": "boolean",
+      "default": false,
+      "description": "\u0110\u00e3 \u0111\u1ecdc"
+    }
+  },
+  "required": [
+    "student_email",
+    "sender_email",
+    "sender_role",
+    "message"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "student_email": "{{user.email}}"
+        },
+        {
+          "sender_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "user_role": {
+              "$in": [
+                "teacher",
+                "counselor",
+                "principal"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "write": {
+      "$or": [
+        {
+          "sender_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "user_role": {
+              "$in": [
+                "teacher",
+                "counselor"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

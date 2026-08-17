@@ -1,0 +1,52 @@
+{
+  "name": "LiveStream",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "The email of the user who is streaming"
+    },
+    "username": {
+      "type": "string",
+      "description": "The username of the streamer"
+    },
+    "stream_url": {
+      "type": "string",
+      "description": "The URL of the live stream (e.g., YouTube)"
+    },
+    "title": {
+      "type": "string",
+      "description": "The title of the live stream"
+    },
+    "description": {
+      "type": "string",
+      "description": "A short description of the stream"
+    },
+    "is_live": {
+      "type": "boolean",
+      "default": false,
+      "description": "Is the stream currently live?"
+    }
+  },
+  "required": [
+    "user_email",
+    "username",
+    "stream_url",
+    "title"
+  ],
+  "rls": {
+    "read": {},
+    "write": {
+      "$or": [
+        {
+          "user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,109 @@
+{
+  "name": "CareerTest",
+  "type": "object",
+  "properties": {
+    "test_name": {
+      "type": "string",
+      "description": "T\u00ean b\u00e0i test (Holland, MBTI, Gardner...)"
+    },
+    "test_type": {
+      "type": "string",
+      "enum": [
+        "holland",
+        "mbti",
+        "gardner",
+        "big_five",
+        "interest",
+        "aptitude"
+      ],
+      "description": "Lo\u1ea1i tr\u1eafc nghi\u1ec7m"
+    },
+    "description": {
+      "type": "string",
+      "description": "M\u00f4 t\u1ea3 b\u00e0i test"
+    },
+    "duration_minutes": {
+      "type": "number",
+      "description": "Th\u1eddi gian l\u00e0m b\u00e0i (ph\u00fat)"
+    },
+    "total_questions": {
+      "type": "number",
+      "description": "T\u1ed5ng s\u1ed1 c\u00e2u h\u1ecfi"
+    },
+    "target_grades": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Kh\u1ed1i l\u1edbp ph\u00f9 h\u1ee3p"
+    },
+    "questions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "question_id": {
+            "type": "string"
+          },
+          "question_text": {
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "option_text": {
+                  "type": "string"
+                },
+                "dimension": {
+                  "type": "string"
+                },
+                "score": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        }
+      },
+      "description": "Danh s\u00e1ch c\u00e2u h\u1ecfi"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "B\u00e0i test \u0111ang ho\u1ea1t \u0111\u1ed9ng"
+    },
+    "created_by": {
+      "type": "string",
+      "description": "Ng\u01b0\u1eddi t\u1ea1o"
+    }
+  },
+  "required": [
+    "test_name",
+    "test_type",
+    "total_questions"
+  ],
+  "rls": {
+    "read": {},
+    "write": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "user_role": {
+              "$in": [
+                "super_admin",
+                "sysadmin"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

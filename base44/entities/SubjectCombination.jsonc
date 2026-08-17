@@ -1,0 +1,88 @@
+{
+  "name": "SubjectCombination",
+  "type": "object",
+  "properties": {
+    "combination_code": {
+      "type": "string",
+      "description": "M\u00e3 t\u1ed5 h\u1ee3p (VD: A00, B00)"
+    },
+    "combination_name": {
+      "type": "string",
+      "description": "T\u00ean t\u1ed5 h\u1ee3p"
+    },
+    "group": {
+      "type": "string",
+      "enum": [
+        "A",
+        "B",
+        "C",
+        "D",
+        "N\u0103ng khi\u1ebfu"
+      ],
+      "description": "Kh\u1ed1i t\u1ed5 h\u1ee3p"
+    },
+    "subjects": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "C\u00e1c m\u00f4n trong t\u1ed5 h\u1ee3p"
+    },
+    "description": {
+      "type": "string",
+      "description": "M\u00f4 t\u1ea3 t\u1ed5 h\u1ee3p"
+    },
+    "suitable_for_holland": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Ph\u00f9 h\u1ee3p v\u1edbi nh\u00f3m Holland n\u00e0o (R,I,A,S,E,C)"
+    },
+    "related_majors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "C\u00e1c ng\u00e0nh h\u1ecdc li\u00ean quan"
+    },
+    "universities_count": {
+      "type": "number",
+      "default": 0,
+      "description": "S\u1ed1 tr\u01b0\u1eddng s\u1eed d\u1ee5ng t\u1ed5 h\u1ee3p n\u00e0y"
+    },
+    "popularity_score": {
+      "type": "number",
+      "default": 0,
+      "description": "\u0110i\u1ec3m ph\u1ed5 bi\u1ebfn"
+    }
+  },
+  "required": [
+    "combination_code",
+    "combination_name",
+    "group",
+    "subjects"
+  ],
+  "rls": {
+    "read": {},
+    "write": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "user_role": {
+              "$in": [
+                "super_admin",
+                "sysadmin"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "name": "Tournament",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Tournament title"
+    },
+    "description": {
+      "type": "string",
+      "description": "Tournament description"
+    },
+    "date_time": {
+      "type": "string",
+      "format": "datetime-local",
+      "description": "Tournament date and time"
+    },
+    "prize_pool": {
+      "type": "number",
+      "description": "Total prize money"
+    },
+    "entry_fee": {
+      "type": "number",
+      "default": 0,
+      "description": "Entry fee per player"
+    },
+    "max_participants": {
+      "type": "number",
+      "description": "Maximum number of participants/teams"
+    },
+    "rules": {
+      "type": "string",
+      "description": "Tournament rules and regulations"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "upcoming",
+        "ongoing",
+        "completed",
+        "cancelled"
+      ],
+      "default": "upcoming"
+    },
+    "mode": {
+      "type": "string",
+      "enum": [
+        "solo",
+        "duo",
+        "squad",
+        "1vs1",
+        "1vs4",
+        "clash_squad",
+        "battle_royale"
+      ],
+      "default": "squad",
+      "description": "Tournament game mode"
+    },
+    "telegram_channel_link": {
+      "type": "string",
+      "description": "Telegram channel invitation link"
+    },
+    "room_id": {
+      "type": "string",
+      "description": "Game room ID (shared on Telegram)"
+    },
+    "room_password": {
+      "type": "string",
+      "description": "Game room password (visible to participants after joining)"
+    },
+    "banner_image": {
+      "type": "string",
+      "description": "Tournament banner image URL"
+    },
+    "winner_1st": {
+      "type": "string",
+      "description": "First place winner"
+    },
+    "winner_2nd": {
+      "type": "string",
+      "description": "Second place winner"
+    },
+    "winner_3rd": {
+      "type": "string",
+      "description": "Third place winner"
+    },
+    "mvp_player": {
+      "type": "string",
+      "description": "MVP of the tournament"
+    }
+  },
+  "required": [
+    "title",
+    "date_time",
+    "prize_pool",
+    "max_participants"
+  ],
+  "rls": {
+    "read": {},
+    "write": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

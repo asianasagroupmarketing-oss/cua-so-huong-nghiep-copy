@@ -1,0 +1,67 @@
+{
+  "name": "Withdrawal",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "Email of user requesting withdrawal"
+    },
+    "amount": {
+      "type": "number",
+      "description": "Amount to withdraw"
+    },
+    "upi_id": {
+      "type": "string",
+      "description": "User's UPI ID for payment"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "completed",
+        "rejected"
+      ],
+      "default": "pending",
+      "description": "Withdrawal status"
+    },
+    "tournament_id": {
+      "type": "string",
+      "description": "Tournament ID for the winning"
+    },
+    "tournament_title": {
+      "type": "string",
+      "description": "Tournament title"
+    }
+  },
+  "required": [
+    "user_email",
+    "amount",
+    "upi_id"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "write": {
+      "$or": [
+        {
+          "user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

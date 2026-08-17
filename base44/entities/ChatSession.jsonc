@@ -1,0 +1,85 @@
+{
+  "name": "ChatSession",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "Email ng\u01b0\u1eddi d\u00f9ng"
+    },
+    "user_role": {
+      "type": "string",
+      "description": "Vai tr\u00f2 ng\u01b0\u1eddi d\u00f9ng"
+    },
+    "session_type": {
+      "type": "string",
+      "enum": [
+        "career_advice",
+        "test_explanation",
+        "school_recommendation",
+        "general"
+      ],
+      "description": "Lo\u1ea1i phi\u00ean chat"
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "role": {
+            "type": "string",
+            "enum": [
+              "user",
+              "assistant"
+            ]
+          },
+          "content": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "description": "L\u1ecbch s\u1eed chat"
+    },
+    "related_test_result_id": {
+      "type": "string",
+      "description": "ID k\u1ebft qu\u1ea3 test li\u00ean quan"
+    },
+    "last_message_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Tin nh\u1eafn cu\u1ed1i"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "user_email"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "user_role": {
+              "$in": [
+                "super_admin",
+                "counselor"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    "write": {
+      "user_email": "{{user.email}}"
+    }
+  }
+}

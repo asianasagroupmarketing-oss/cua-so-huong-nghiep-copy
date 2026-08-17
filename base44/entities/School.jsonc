@@ -1,0 +1,97 @@
+{
+  "name": "School",
+  "type": "object",
+  "properties": {
+    "school_name": {
+      "type": "string",
+      "description": "T\u00ean tr\u01b0\u1eddng"
+    },
+    "school_code": {
+      "type": "string",
+      "description": "M\u00e3 tr\u01b0\u1eddng"
+    },
+    "school_type": {
+      "type": "string",
+      "enum": [
+        "THCS",
+        "THPT",
+        "THCS_THPT"
+      ],
+      "description": "Lo\u1ea1i tr\u01b0\u1eddng"
+    },
+    "province": {
+      "type": "string",
+      "description": "T\u1ec9nh/Th\u00e0nh ph\u1ed1"
+    },
+    "district": {
+      "type": "string",
+      "description": "Qu\u1eadn/Huy\u1ec7n"
+    },
+    "address": {
+      "type": "string",
+      "description": "\u0110\u1ecba ch\u1ec9"
+    },
+    "phone": {
+      "type": "string",
+      "description": "S\u1ed1 \u0111i\u1ec7n tho\u1ea1i"
+    },
+    "email": {
+      "type": "string",
+      "description": "Email tr\u01b0\u1eddng"
+    },
+    "principal_name": {
+      "type": "string",
+      "description": "T\u00ean hi\u1ec7u tr\u01b0\u1edfng"
+    },
+    "total_students": {
+      "type": "number",
+      "default": 0,
+      "description": "T\u1ed5ng s\u1ed1 h\u1ecdc sinh"
+    },
+    "total_teachers": {
+      "type": "number",
+      "default": 0,
+      "description": "T\u1ed5ng s\u1ed1 gi\u00e1o vi\u00ean"
+    },
+    "logo_url": {
+      "type": "string",
+      "description": "Logo tr\u01b0\u1eddng"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive"
+      ],
+      "default": "active"
+    }
+  },
+  "required": [
+    "school_name",
+    "school_code",
+    "province"
+  ],
+  "rls": {
+    "read": {},
+    "write": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "user_role": {
+              "$in": [
+                "super_admin",
+                "sysadmin",
+                "so_gd"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

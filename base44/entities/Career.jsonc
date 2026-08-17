@@ -1,0 +1,101 @@
+{
+  "name": "Career",
+  "type": "object",
+  "properties": {
+    "career_name": {
+      "type": "string",
+      "description": "T\u00ean ngh\u1ec1 nghi\u1ec7p"
+    },
+    "career_code": {
+      "type": "string",
+      "description": "M\u00e3 ngh\u1ec1"
+    },
+    "category_id": {
+      "type": "string",
+      "description": "ID nh\u00f3m ng\u00e0nh ngh\u1ec1"
+    },
+    "description": {
+      "type": "string",
+      "description": "M\u00f4 t\u1ea3 ngh\u1ec1 nghi\u1ec7p"
+    },
+    "holland_types": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "C\u00e1c nh\u00f3m Holland ph\u00f9 h\u1ee3p (R,I,A,S,E,C)"
+    },
+    "required_skills": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "K\u1ef9 n\u0103ng c\u1ea7n thi\u1ebft"
+    },
+    "related_majors": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Ng\u00e0nh h\u1ecdc li\u00ean quan"
+    },
+    "subject_combinations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "T\u1ed5 h\u1ee3p m\u00f4n ph\u00f9 h\u1ee3p"
+    },
+    "average_salary": {
+      "type": "string",
+      "description": "M\u1ee9c l\u01b0\u01a1ng trung b\u00ecnh"
+    },
+    "job_outlook": {
+      "type": "string",
+      "description": "Tri\u1ec3n v\u1ecdng ngh\u1ec1 nghi\u1ec7p"
+    },
+    "career_path": {
+      "type": "string",
+      "description": "L\u1ed9 tr\u00ecnh ph\u00e1t tri\u1ec3n ngh\u1ec1 nghi\u1ec7p"
+    },
+    "work_environment": {
+      "type": "string",
+      "description": "M\u00f4i tr\u01b0\u1eddng l\u00e0m vi\u1ec7c"
+    },
+    "image_url": {
+      "type": "string",
+      "description": "H\u00ecnh \u1ea3nh ngh\u1ec1 nghi\u1ec7p"
+    },
+    "is_popular": {
+      "type": "boolean",
+      "default": false,
+      "description": "Ngh\u1ec1 hot"
+    }
+  },
+  "required": [
+    "career_name",
+    "description"
+  ],
+  "rls": {
+    "read": {},
+    "write": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "user_role": {
+              "$in": [
+                "super_admin",
+                "sysadmin"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "name": "Role",
+  "type": "object",
+  "properties": {
+    "role_id": {
+      "type": "string",
+      "description": "ID vai tr\u00f2 (unique)"
+    },
+    "role_name": {
+      "type": "string",
+      "description": "T\u00ean vai tr\u00f2"
+    },
+    "description": {
+      "type": "string",
+      "description": "M\u00f4 t\u1ea3 vai tr\u00f2"
+    },
+    "permissions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Danh s\u00e1ch quy\u1ec1n"
+    },
+    "is_system": {
+      "type": "boolean",
+      "default": false,
+      "description": "Vai tr\u00f2 h\u1ec7 th\u1ed1ng (kh\u00f4ng th\u1ec3 x\u00f3a)"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "inactive"
+      ],
+      "default": "active"
+    }
+  },
+  "required": [
+    "role_id",
+    "role_name"
+  ],
+  "rls": {
+    "read": {},
+    "write": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "user_role": {
+              "$in": [
+                "super_admin",
+                "sysadmin"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

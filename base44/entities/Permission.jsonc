@@ -1,0 +1,61 @@
+{
+  "name": "Permission",
+  "type": "object",
+  "properties": {
+    "permission_id": {
+      "type": "string",
+      "description": "ID quy\u1ec1n (unique)"
+    },
+    "permission_name": {
+      "type": "string",
+      "description": "T\u00ean quy\u1ec1n"
+    },
+    "description": {
+      "type": "string",
+      "description": "M\u00f4 t\u1ea3 quy\u1ec1n"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "users",
+        "schools",
+        "tests",
+        "careers",
+        "reports",
+        "system"
+      ],
+      "description": "Nh\u00f3m quy\u1ec1n"
+    },
+    "is_system": {
+      "type": "boolean",
+      "default": false,
+      "description": "Quy\u1ec1n h\u1ec7 th\u1ed1ng (kh\u00f4ng th\u1ec3 x\u00f3a)"
+    }
+  },
+  "required": [
+    "permission_id",
+    "permission_name"
+  ],
+  "rls": {
+    "read": {},
+    "write": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "user_role": {
+              "$in": [
+                "super_admin",
+                "sysadmin"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

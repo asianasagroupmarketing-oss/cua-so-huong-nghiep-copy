@@ -1,0 +1,176 @@
+{
+  "name": "University",
+  "type": "object",
+  "properties": {
+    "university_name": {
+      "type": "string",
+      "description": "T\u00ean tr\u01b0\u1eddng"
+    },
+    "university_code": {
+      "type": "string",
+      "description": "M\u00e3 tr\u01b0\u1eddng"
+    },
+    "institution_type": {
+      "type": "string",
+      "enum": [
+        "university",
+        "college",
+        "vocational",
+        "continuing_education"
+      ],
+      "description": "Lo\u1ea1i h\u00ecnh: \u0110\u1ea1i h\u1ecdc, Cao \u0111\u1eb3ng, Trung c\u1ea5p ngh\u1ec1, GDTX"
+    },
+    "ownership_type": {
+      "type": "string",
+      "enum": [
+        "public",
+        "private",
+        "international"
+      ],
+      "description": "Lo\u1ea1i h\u00ecnh s\u1edf h\u1eefu"
+    },
+    "region": {
+      "type": "string",
+      "enum": [
+        "north",
+        "central",
+        "south"
+      ],
+      "description": "Mi\u1ec1n: B\u1eafc, Trung, Nam"
+    },
+    "province": {
+      "type": "string",
+      "description": "T\u1ec9nh/Th\u00e0nh ph\u1ed1"
+    },
+    "address": {
+      "type": "string",
+      "description": "\u0110\u1ecba ch\u1ec9"
+    },
+    "website": {
+      "type": "string",
+      "description": "Website"
+    },
+    "phone": {
+      "type": "string",
+      "description": "S\u1ed1 \u0111i\u1ec7n tho\u1ea1i"
+    },
+    "email": {
+      "type": "string",
+      "description": "Email"
+    },
+    "established_year": {
+      "type": "number",
+      "description": "N\u0103m th\u00e0nh l\u1eadp"
+    },
+    "total_students": {
+      "type": "number",
+      "description": "T\u1ed5ng s\u1ed1 sinh vi\u00ean"
+    },
+    "total_faculties": {
+      "type": "number",
+      "description": "S\u1ed1 khoa/ng\u00e0nh"
+    },
+    "ranking_national": {
+      "type": "number",
+      "description": "X\u1ebfp h\u1ea1ng qu\u1ed1c gia"
+    },
+    "ranking_international": {
+      "type": "number",
+      "description": "X\u1ebfp h\u1ea1ng qu\u1ed1c t\u1ebf"
+    },
+    "majors": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "major_name": {
+            "type": "string"
+          },
+          "major_code": {
+            "type": "string"
+          },
+          "subject_combinations": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "benchmark_score": {
+            "type": "number"
+          },
+          "tuition_fee": {
+            "type": "string"
+          },
+          "duration_years": {
+            "type": "number"
+          }
+        }
+      },
+      "description": "Danh s\u00e1ch ng\u00e0nh h\u1ecdc"
+    },
+    "facilities": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "C\u01a1 s\u1edf v\u1eadt ch\u1ea5t"
+    },
+    "scholarships": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "H\u1ecdc b\u1ed5ng"
+    },
+    "logo_url": {
+      "type": "string",
+      "description": "Logo tr\u01b0\u1eddng"
+    },
+    "banner_url": {
+      "type": "string",
+      "description": "Banner tr\u01b0\u1eddng"
+    },
+    "description": {
+      "type": "string",
+      "description": "Gi\u1edbi thi\u1ec7u tr\u01b0\u1eddng"
+    },
+    "highlights": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "\u0110i\u1ec3m n\u1ed5i b\u1eadt"
+    },
+    "admission_info": {
+      "type": "string",
+      "description": "Th\u00f4ng tin tuy\u1ec3n sinh"
+    }
+  },
+  "required": [
+    "university_name",
+    "institution_type",
+    "province"
+  ],
+  "rls": {
+    "read": {},
+    "write": {
+      "$or": [
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        },
+        {
+          "user_condition": {
+            "user_role": {
+              "$in": [
+                "super_admin",
+                "sysadmin"
+              ]
+            }
+          }
+        }
+      ]
+    }
+  }
+}

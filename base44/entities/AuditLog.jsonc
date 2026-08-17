@@ -1,0 +1,56 @@
+{
+  "name": "AuditLog",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "Email ng\u01b0\u1eddi th\u1ef1c hi\u1ec7n"
+    },
+    "user_role": {
+      "type": "string",
+      "description": "Vai tr\u00f2"
+    },
+    "action": {
+      "type": "string",
+      "description": "H\u00e0nh \u0111\u1ed9ng (login, view_result, approve_account...)"
+    },
+    "entity_type": {
+      "type": "string",
+      "description": "Lo\u1ea1i \u0111\u1ed1i t\u01b0\u1ee3ng"
+    },
+    "entity_id": {
+      "type": "string",
+      "description": "ID \u0111\u1ed1i t\u01b0\u1ee3ng"
+    },
+    "details": {
+      "type": "object",
+      "description": "Chi ti\u1ebft h\u00e0nh \u0111\u1ed9ng",
+      "additionalProperties": true
+    },
+    "ip_address": {
+      "type": "string",
+      "description": "\u0110\u1ecba ch\u1ec9 IP"
+    },
+    "user_agent": {
+      "type": "string",
+      "description": "User agent"
+    }
+  },
+  "required": [
+    "user_email",
+    "action"
+  ],
+  "rls": {
+    "read": {
+      "user_condition": {
+        "user_role": {
+          "$in": [
+            "super_admin",
+            "sysadmin"
+          ]
+        }
+      }
+    },
+    "write": {}
+  }
+}

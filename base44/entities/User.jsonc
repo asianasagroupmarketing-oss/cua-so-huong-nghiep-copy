@@ -1,0 +1,123 @@
+{
+  "name": "User",
+  "type": "object",
+  "properties": {
+    "student_code": {
+      "type": "string",
+      "description": "M\u00e3 h\u1ecdc sinh"
+    },
+    "grade": {
+      "type": "string",
+      "enum": [
+        "8",
+        "9",
+        "10",
+        "11",
+        "12"
+      ],
+      "description": "Kh\u1ed1i l\u1edbp"
+    },
+    "class_name": {
+      "type": "string",
+      "description": "T\u00ean l\u1edbp (VD: 10A1)"
+    },
+    "school_id": {
+      "type": "string",
+      "description": "ID tr\u01b0\u1eddng h\u1ecdc"
+    },
+    "province": {
+      "type": "string",
+      "description": "T\u1ec9nh/Th\u00e0nh ph\u1ed1"
+    },
+    "phone": {
+      "type": "string",
+      "description": "S\u1ed1 \u0111i\u1ec7n tho\u1ea1i"
+    },
+    "parent_email": {
+      "type": "string",
+      "description": "Email ph\u1ee5 huynh"
+    },
+    "parent_phone": {
+      "type": "string",
+      "description": "S\u0110T ph\u1ee5 huynh"
+    },
+    "user_role": {
+      "type": "string",
+      "enum": [
+        "super_admin",
+        "sysadmin",
+        "so_gd",
+        "principal",
+        "teacher",
+        "counselor",
+        "student",
+        "parent"
+      ],
+      "default": "student",
+      "description": "Vai tr\u00f2 ng\u01b0\u1eddi d\u00f9ng - M\u1eb7c \u0111\u1ecbnh l\u00e0 h\u1ecdc sinh"
+    },
+    "school_position": {
+      "type": "string",
+      "enum": [
+        "principal",
+        "vice_principal",
+        "head_teacher",
+        "subject_teacher",
+        "counselor"
+      ],
+      "description": "Ch\u1ee9c v\u1ee5 trong tr\u01b0\u1eddng (d\u00e0nh cho gi\u00e1o vi\u00ean)"
+    },
+    "managed_classes": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Danh s\u00e1ch l\u1edbp qu\u1ea3n l\u00fd (GVCN)"
+    },
+    "teaching_subjects": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "M\u00f4n h\u1ecdc gi\u1ea3ng d\u1ea1y"
+    },
+    "child_student_code": {
+      "type": "string",
+      "description": "M\u00e3 h\u1ecdc sinh c\u1ee7a con (d\u00e0nh cho ph\u1ee5 huynh)"
+    },
+    "profile_completed": {
+      "type": "boolean",
+      "default": false,
+      "description": "\u0110\u00e3 ho\u00e0n th\u00e0nh h\u1ed3 s\u01a1"
+    },
+    "account_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "active",
+        "suspended",
+        "inactive"
+      ],
+      "default": "active",
+      "description": "Tr\u1ea1ng th\u00e1i t\u00e0i kho\u1ea3n - M\u1eb7c \u0111\u1ecbnh active cho h\u1ecdc sinh m\u1edbi"
+    },
+    "avatar_url": {
+      "type": "string",
+      "description": "URL \u1ea3nh \u0111\u1ea1i di\u1ec7n"
+    },
+    "registration_date": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Ng\u00e0y \u0111\u0103ng k\u00fd"
+    },
+    "last_login": {
+      "type": "string",
+      "format": "date-time",
+      "description": "L\u1ea7n \u0111\u0103ng nh\u1eadp g\u1ea7n nh\u1ea5t"
+    }
+  },
+  "required": [
+    "full_name",
+    "email"
+  ]
+}

@@ -1,0 +1,50 @@
+{
+  "name": "ChatMessage",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "Email of user who sent message"
+    },
+    "username": {
+      "type": "string",
+      "description": "Gaming username of sender"
+    },
+    "message": {
+      "type": "string",
+      "description": "Chat message content"
+    },
+    "tournament_id": {
+      "type": "string",
+      "description": "Tournament ID (optional for global chat)"
+    },
+    "is_global": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether this is a global chat message"
+    },
+    "audio_url": {
+      "type": "string",
+      "description": "URL of the recorded voice message"
+    }
+  },
+  "required": [
+    "user_email",
+    "username"
+  ],
+  "rls": {
+    "read": {},
+    "write": {
+      "$or": [
+        {
+          "user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
